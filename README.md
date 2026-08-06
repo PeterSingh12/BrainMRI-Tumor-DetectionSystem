@@ -1,28 +1,51 @@
 # 🧠 Brain MRI Tumor Detection System
 
-A Computer Vision and Deep Learning application for automated classification of brain MRI scans into four diagnostic categories using a fine-tuned VGG16 Convolutional Neural Network (CNN) through transfer learning.
+A deep learning-powered web application that classifies Brain MRI scans into four diagnostic categories using a fine-tuned **VGG16 Convolutional Neural Network (CNN)**.
 
-The application provides an intuitive Flask-powered web interface where users can upload an MRI scan and receive the predicted tumor class along with the model's confidence score.
+The model has been optimized using **TensorFlow Lite** for lightweight inference and deployed as a **Dockerized Flask application** on **Render**.
 
-> ⚠️ This project is intended for educational and research purposes only and is **not** a substitute for professional medical diagnosis.
-
-
----
-
-## ✨ Features
-
-- 🧠 Brain MRI tumor classification using a trained CNN
-- 📂 Upload MRI images directly from the browser
-- 📊 Confidence score for every prediction
-- 🎯 Classification into four categories
-- 🌐 Responsive Flask web interface
-- 🎨 Clean medical-inspired UI
-- ⚡ Fast inference using TensorFlow/Keras
-- 🔒 Educational disclaimer integrated into the application
+> ⚠️ This project is intended for educational and research purposes only and should not be used for clinical diagnosis.
 
 ---
 
-## 🩺 Supported Classes
+# 🌐 Live Demo
+
+**Live Website**
+
+https://brainmri-tumor-detectionsystem.onrender.com
+
+---
+
+# 📸 Screenshots
+
+## Home Page
+
+![Home](screenshots/home.png)
+
+---
+
+## Prediction Result
+
+![Prediction](screenshots/prediction.png)
+
+---
+
+# ✨ Features
+
+- 🧠 Brain MRI classification using Deep Learning
+- ⚡ TensorFlow Lite optimized inference
+- 📂 Upload MRI scans directly
+- 📊 Confidence score prediction
+- 🎯 Four-class tumor classification
+- 🌐 Flask web application
+- 🐳 Dockerized deployment
+- ☁️ Hosted on Render
+- 📱 Responsive Bootstrap interface
+- 🔒 Medical disclaimer
+
+---
+
+# 🩺 Supported Classes
 
 - Glioma Tumor
 - Meningioma Tumor
@@ -31,103 +54,134 @@ The application provides an intuitive Flask-powered web interface where users ca
 
 ---
 
-## 🛠 Tech Stack
+# 🚀 Live Architecture
 
-### Machine Learning
+```
+
+Browser
+│
+▼
+Flask Web App
+│
+▼
+TensorFlow Lite Model
+│
+▼
+Prediction
+│
+▼
+Confidence Score
+
+```
+
+---
+
+# 🛠 Tech Stack
+
+## Machine Learning
 
 - TensorFlow
+- TensorFlow Lite
 - Keras
 - NumPy
 - Pillow
 
-### Backend
+## Backend
 
 - Flask
+- Gunicorn
 
-### Frontend
+## Frontend
 
 - HTML5
 - CSS3
 - Bootstrap 5
-- Jinja2 Templates
+- Jinja2
+
+## Deployment
+
+- Docker
+- Docker Hub
+- Render
 
 ---
 
-## 📁 Project Structure
+# 📁 Project Structure
 
 ```
+
 BrainTumorDetection/
-│
+
 ├── models/
-│   └── brain_tumor_model.keras
+│ ├── brain_tumor_model.keras
+│ └── brain_tumor_model.tflite
 │
 ├── templates/
-│   └── index.html
+│ └── index.html
 │
 ├── uploads/
+├── screenshots/
 │
+├── Dockerfile
+├── .dockerignore
 ├── main.py
 ├── requirements.txt
-├── Procfile
-├── runtime.txt
 └── README.md
+
 ```
 
 ---
 
-## ⚙️ How It Works
+# ⚙️ How It Works
 
-1. The user uploads a brain MRI scan through the web interface.
-2. Flask saves the uploaded image temporarily.
-3. The image is resized to **128 × 128** pixels.
-4. Pixel values are normalized to the range **[0,1]**.
-5. The preprocessed image is passed to the trained CNN model.
-6. The model predicts one of the four tumor categories.
-7. The application displays:
-   - Predicted class
-   - Confidence score
-   - Uploaded MRI image
+1. User uploads a Brain MRI scan.
+2. Flask saves the uploaded image.
+3. Image is resized to **128×128**.
+4. Pixel values are normalized.
+5. TensorFlow Lite performs inference.
+6. Predicted class and confidence score are displayed.
 
 ---
 
-## 🧠 Model Pipeline
+# 🧠 Model Information
 
-```
-MRI Image
-      │
-      ▼
-Resize (128 × 128)
-      │
-      ▼
-Normalize Pixels
-      │
-      ▼
-CNN Model
-      │
-      ▼
-Softmax Output
-      │
-      ▼
-Predicted Class + Confidence
-```
+| Model | VGG16 (Transfer Learning) |
+|-------|----------------------------|
+| Classes | 4 |
+| Input Size | 128 × 128 |
+| Output | Softmax |
+| Framework | TensorFlow Lite |
 
 ---
 
-## 🚀 Installation
+# ⚡ Optimization
+
+The original trained model was converted to **TensorFlow Lite** for deployment.
+
+| Model | Size |
+|--------|------:|
+| Keras (.keras) | **147 MB** |
+| TensorFlow Lite (.tflite) | **14 MB** |
+
+This reduced the model size by **over 90%**, allowing successful deployment on Render.
+
+---
+
+# 🚀 Running Locally
 
 Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/BrainMRI-Tumor-Detection.git
+git clone https://github.com/PeterSingh12/BrainMRI-Tumor-Detection.git
 ```
 
-Navigate into the project
+Move into the project
 
 ```bash
 cd BrainMRI-Tumor-Detection
 ```
 
-Create a virtual environment
+Create environment
 
 ```bash
 conda create -n braintumor python=3.11
@@ -140,13 +194,13 @@ Install dependencies
 pip install -r requirements.txt
 ```
 
-Run the application
+Run
 
 ```bash
 python main.py
 ```
 
-Open your browser
+Open
 
 ```
 http://127.0.0.1:5000
@@ -154,56 +208,47 @@ http://127.0.0.1:5000
 
 ---
 
-## 📊 Prediction Output
+# 🐳 Docker
 
-The application returns:
+Build
 
-- Predicted diagnosis
-- Confidence score
-- Uploaded MRI image preview
+```bash
+docker build -t brain-tumor-app .
+```
 
-Example:
+Run
+
+```bash
+docker run -p 8000:5000 brain-tumor-app
+```
+
+Open
 
 ```
-Diagnosis:
+http://localhost:8000
+```
+
+---
+
+# 📊 Example Prediction
+
+```
+Diagnosis
+
 Tumor: Glioma Tumor Detected
 
-Confidence:
+Confidence
+
 98.73%
 ```
 
 ---
 
-## 💻 Backend Overview
-
-The Flask backend is responsible for:
-
-- Loading the trained TensorFlow model
-- Accepting uploaded MRI scans
-- Image preprocessing
-- Model inference
-- Returning predictions to the frontend
-- Serving uploaded images
-
----
-
-## 🎨 Frontend Overview
-
-The user interface includes:
-
-- MRI image upload
-- Responsive Bootstrap layout
-- Prediction card
-- Confidence display
-- Medical disclaimer
-- Clean clinical-inspired design
-
----
-
-## 📦 Dependencies
+# 📦 Dependencies
 
 - Flask
 - TensorFlow
+- TensorFlow Lite
 - Keras
 - NumPy
 - Pillow
@@ -211,28 +256,29 @@ The user interface includes:
 
 ---
 
-## 📌 Future Improvements
+# 🔮 Future Improvements
 
-- Drag-and-drop image upload
 - Grad-CAM visualization
-- Probability distribution across all classes
-- MRI preprocessing pipeline
+- Probability distribution graph
+- REST API
+- Batch MRI prediction
 - User authentication
 - Prediction history
-- Docker support
-- REST API endpoint
+- ONNX Runtime support
+- Model quantization
+- CI/CD with GitHub Actions
 
 ---
 
-## ⚠️ Disclaimer
+# ⚠️ Disclaimer
 
 This application is intended solely for educational and research purposes.
 
-The predictions generated by the model should not be considered medical advice, diagnosis, or treatment. Clinical decisions should always be made by qualified healthcare professionals after appropriate medical evaluation.
+The predictions generated by this model should not be interpreted as medical advice, diagnosis, or treatment. Clinical decisions should always be made by qualified healthcare professionals.
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
 **Peter Singh**
 
@@ -242,6 +288,6 @@ LinkedIn: https://linkedin.com/in/petersingh7
 
 ---
 
-## 📄 License
+# 📄 License
 
-This project is released under the MIT License.
+This project is licensed under MIT License
