@@ -154,6 +154,31 @@ BrainTumorDetection/
 
 ---
 
+## 📈 Model Performance
+
+### Classification Report
+
+```text
+              precision    recall  f1-score   support
+
+Glioma            0.99      0.77      0.87       400
+Meningioma        0.87      0.94      0.90       400
+No Tumor          0.92      1.00      0.96       400
+Pituitary         0.94      0.99      0.96       400
+
+Accuracy                              0.93      1600
+
+Macro Avg         0.93      0.93      0.92      1600
+Weighted Avg      0.93      0.93      0.92      1600
+```
+---
+
+### Confusion Matrix
+
+![Confusion Matrix](screenshots/confusion-matrix.png)
+
+---
+
 # ⚡ Optimization
 
 The original trained model was converted to **TensorFlow Lite** for deployment.
