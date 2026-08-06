@@ -1,0 +1,15 @@
+.git
+.gitignore
+.gitattributes
+
+.vscode
+__pycache__
+*.pyc
+
+uploads/
+
+sampleMRIimages/
+
+README.md
+
+.env
